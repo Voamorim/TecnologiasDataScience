@@ -30,8 +30,10 @@ st.sidebar.header("⚙️ Configurações e Filtros")
 nome_usuario = st.sidebar.text_input("Seu Nome:", "Estudante DCOMP")
 st.sidebar.write(f"Bem-vindo(a), **{nome_usuario}**!")
 
-DATA_PATH = pathlib.Path("./data")
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
+DATA_PATH = BASE_DIR / "data"
 
 @st.cache_data(show_spinner="Carregando base consolidada...")
 def carregar_dados() -> pd.DataFrame:
